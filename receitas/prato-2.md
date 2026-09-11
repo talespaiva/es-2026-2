@@ -1,5 +1,3 @@
-Claro. Abaixo está a receita adaptada de **strogonoff de frango para lula ao alho e óleo**, mantendo a mesma estrutura em Markdown e preservando **alho e óleo** como elementos principais. Como a lula cozinha rapidamente, reduzi bastante o tempo de fogo para evitar que fique borrachuda.
-
 # 🦑 Lula ao Alho e Óleo para Marmita
 
 Marmita saborosa, simples e prática, com lula salteada no alho e óleo. A preparação é rápida e valoriza o sabor natural da lula, sendo adequada para porções individuais e para montagem de marmitas. Para melhor textura, a lula deve ser cozida rapidamente e resfriada antes do fechamento da embalagem.
