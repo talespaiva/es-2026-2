@@ -7,3 +7,5 @@
 <br> Critérios de Aceitação
 
 <br> Dado que o sídico esteja logado como administrador e  exista vagas disponíveis no estacionamento do condomínio, quando seu uso seja para moradores ou visitante, o síndico tem acesso adminsitrador. Então irei monitorar o status da vaga e direcionar ao seu melhor uso entre morador ou visitante por meio de um painel que organiza as vagas por filtros que indicam maior ou menor uso.
+
+
