@@ -1,1 +1,1 @@
-Caso queira inserir alguma imagem, coloque-a nesta pasta.
+Marcelino Ntaluma e Francisco Lino (![q3](images/q3.drawio.png)
