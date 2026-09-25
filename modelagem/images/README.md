@@ -1,0 +1,1 @@
+Caso queira inserir alguma imagem, coloque-a nesta pasta.
