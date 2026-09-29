@@ -59,8 +59,10 @@ class HelloWorldSwing extends JFrame {
 
 }
 ```
-![Questão 2](images/case2-questao3.png)
+![Questão 3](images/case2-questao3.png)
 
 # Questão 04
 
 Considerando as histórias de usuário e casos de uso da pasta [`..\requisitos`](..\requisitos), crie um diagrama de classes de acordo com o sistema concebido pelo **seu** grupo.
+
+![Questão 4](images/case2-questao4.png)
