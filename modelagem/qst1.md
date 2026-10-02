@@ -6,3 +6,4 @@ Noemi e Marcelino
 
 # Questao 2
 
+(![pergunta e resposta](qst2.drawio.png))
