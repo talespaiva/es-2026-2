@@ -3,7 +3,7 @@ Autores: Integrante 1 / Integrante 2
 1. Analise o código-fonte e descreva problemas de integridade conceitual, ocultamento de informação, coesão e acoplamento encontrados.
 
     1. Integridade conceitual
-        -
+        - 
         -
     2. Ocultamento de informação
         -
