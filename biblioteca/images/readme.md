@@ -1,0 +1,1 @@
+Essa é a pasta para os arquivos de imagem.
