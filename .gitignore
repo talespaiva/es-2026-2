@@ -1,0 +1,17 @@
+# Artefatos de compilação Java
+*.class
+out/
+bin/
+target/
+
+# IDE
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# Sistema
+.DS_Store
+Thumbs.db
