@@ -19,4 +19,3 @@ Autores: Janaina Sousa de Oliveira / Janaina Sousa de Oliveira
 
 ![diagram jana joão](images/biblioteca_JanaJoao.png)
 
-3. Desenhe um outro diagrama de classes propondo uma modelagem que distribua as responsabilidades do sistema entre diferentes classes.
