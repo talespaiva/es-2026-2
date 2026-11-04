@@ -33,3 +33,19 @@ Compare-Object (Get-Content saida-antes.txt) (Get-Content saida-depois.txt)
 ```
 
 Se `Compare-Object` não imprimir nada, as saídas são idênticas.
+
+## Exercício 1 — Demeter
+
+**Problema na v0.1:** em `Biblioteca.devolver`, a linha `emprestimo.getLivro().devolver();` faz `Biblioteca` navegar por dentro de `Emprestimo` até chegar ao `Livro`. A Lei de Demeter recomenda conversar apenas com objetos "vizinhos" e não encadear chamadas pela estrutura interna de outro objeto.
+
+**Passos:**
+
+1. Em `Emprestimo`, crie o método `public double encerrar(int diasAtraso)`. Ele deve:
+   - chamar `livro.devolver()`;
+   - retornar `calcularMulta(diasAtraso)`.
+2. Em `Biblioteca.devolver`, troque as duas linhas que calculam a multa e devolvem o livro por uma única chamada: `double multa = emprestimo.encerrar(diasAtraso);`.
+3. Confirme que `Biblioteca` não contém mais o trecho `getLivro().` (use a busca do editor).
+
+**Verificação:** compile, rode o roteiro e compare. Resultado esperado: nenhuma diferença.
+
+**Commit:** `Ex1: Demeter em devolver`. Troque o driver.
