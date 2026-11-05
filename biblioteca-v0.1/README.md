@@ -11,9 +11,9 @@ Ponto de partida: versão **v0.1**, que distribui as responsabilidades entre `Ma
 ## Exercício 0 — Preparação e caracterização
 
 1. Crie um novo repositório no GitHub para esta atividade e clone-o na máquina.
-2. Copie para a pasta `src/` do repositório todos os arquivos de `codigo-base/v0.1/src`.
-3. Copie `codigo-base/exercicios/cap5/entrada.txt` para a raiz do repositório. Ele contém um roteiro fixo de 22 operações: listagens, empréstimos, devoluções, erros de ID e o relatório de multas.
-4. Na raiz do repositório, compile e rode o roteiro, guardando a saída:
+2. Copie a pasta `biblioteca-v0.1` deste repositório para o seu  repositório.
+3. Certifique-se que existe o arquivo `entrada.txt` na pasta `biblioteca-v0.1`. Ele contém um roteiro fixo de 22 operações: listagens, empréstimos, devoluções, erros de ID e o relatório de multas.
+4. Abra um prompt de comando do PowerShell na pasta `biblioteca-v0.1`, compile e rode o roteiro, guardando a saída:
 
    ```powershell
    $arquivosJava = @((Get-ChildItem src -Filter *.java).FullName)
@@ -21,8 +21,16 @@ Ponto de partida: versão **v0.1**, que distribui as responsabilidades entre `Ma
    Get-Content entrada.txt | java -cp out Main > saida-antes.txt
    ```
 
+O arquivo `saida-antes.txt` será usado como referência para verificar se cada exercício mantém o comportamento do programa.
+
 5. Abra `saida-antes.txt` e confira se ela contém `Devolucao realizada. Multa: R$ 3.0`, `Devolucao realizada. Multa: R$ -4.0` e `Total de multas arrecadadas: R$ -1.0`.
-6. Faça o primeiro commit (sem a pasta `out/`): `git add src entrada.txt saida-antes.txt` e `git commit -m "Ponto de partida v0.1"`.
+6. Faça o primeiro commit (sem a pasta `out/`, coloque-a no arquivo `.gitignore`):
+   
+   ```powershell
+   git add src entrada.txt saida-antes.txt
+   git commit -m "Ponto de partida v0.1"
+   ```
+   
 **Como verificar cada exercício:** depois de cada mudança, compile e rode de novo, gerando `saida-depois.txt`, e compare:
 
 ```powershell
