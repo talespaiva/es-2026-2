@@ -58,6 +58,8 @@ Se `Compare-Object` não imprimir nada, as saídas são idênticas.
 
 **Commit:** `Ex1: Demeter em devolver`. Troque o driver.
 
+## 06/11/2026
+
 ## Exercício 2 — Responsabilidade Única e composição
 
 **Problema na v0.1:** `Biblioteca` guarda livros, usuários e empréstimos **e** controla o dinheiro arrecadado (`totalMultasArrecadadas`). Ela muda por motivos demais. Comece separando a responsabilidade mais simples: o caixa de multas.
@@ -77,3 +79,25 @@ Se `Compare-Object` não imprimir nada, as saídas são idênticas.
 **Verificação:** compile, rode o roteiro e compare. Resultado esperado: nenhuma diferença.
 
 **Commit:** `Ex2: extrai Caixa`. Troque o driver.
+
+## Exercício 3 — Aberto/Fechado
+
+**Problema na v0.1:** `Biblioteca.cadastrarUsuario(String nome, String tipo)` usa um `switch` para decidir qual subclasse criar. Para criar um tipo de usuário novo, é preciso **modificar** `Biblioteca`. O princípio Aberto/Fechado pede que o sistema seja estendido com código novo, sem alterar classes que já funcionam.
+
+**Passos:**
+
+1. Em `Biblioteca`, substitua o método `cadastrarUsuario(String nome, String tipo)` inteiro por:
+   - `public void adicionarUsuario(Usuario usuario)`, que apenas adiciona o usuário à lista.
+2. Em `Main.seed`, troque as três chamadas a `cadastrarUsuario` por chamadas a `adicionarUsuario`, criando os objetos diretamente: `biblioteca.adicionarUsuario(new Aluno("Ana"));`, e o mesmo para `Professor("Prof. Bruno")` e `Comunidade("Carlos")`.
+3. Compile, rode o roteiro e compare. Resultado esperado: nenhuma diferença.
+4. Agora estenda o sistema. Crie `src/Servidor.java`, seguindo o modelo de `Aluno.java`, com tipo `"servidor"`, limite de 5 empréstimos e multa de R$ 0,75 por dia.
+5. Em `Main.seed`, depois de Carlos, adicione `biblioteca.adicionarUsuario(new Servidor("Dora"));`.
+6. Confira com `git status` quais arquivos mudaram nos passos 4 e 5. `Biblioteca`, `Emprestimo` e `Menu` **não** podem aparecer.
+
+**Verificação:**
+
+- Compare as saídas. Resultado esperado: exatamente uma linha nova, `[ID 4] - Dora [servidor]`.
+- Rode o sistema manualmente: opção 3, usuário 4, livro 2 (empréstimo realizado). Depois a opção 4, usuário 4, livro 2, 2 dias. Resultado esperado: `Devolucao realizada. Multa: R$ 1.5`.
+- Atualize a referência: `Get-Content entrada.txt | java -cp out Main > saida-antes.txt`. A partir daqui, a linha de Dora faz parte da saída esperada.
+
+**Commit:** `Ex3: Aberto/Fechado no cadastro de usuarios`. Troque o driver.
