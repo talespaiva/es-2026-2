@@ -92,7 +92,6 @@ Se `Compare-Object` não imprimir nada, as saídas são idênticas.
 3. Compile, rode o roteiro e compare. Resultado esperado: nenhuma diferença.
 4. Agora estenda o sistema. Crie `src/Servidor.java`, seguindo o modelo de `Aluno.java`, com tipo `"servidor"`, limite de 5 empréstimos e multa de R$ 0,75 por dia.
 5. Em `Main.seed`, depois de Carlos, adicione `biblioteca.adicionarUsuario(new Servidor("Dora"));`.
-6. Confira com `git status` quais arquivos mudaram nos passos 4 e 5. `Biblioteca`, `Emprestimo` e `Menu` **não** podem aparecer.
 
 **Verificação:**
 
@@ -101,3 +100,31 @@ Se `Compare-Object` não imprimir nada, as saídas são idênticas.
 - Atualize a referência: `Get-Content entrada.txt | java -cp out Main > saida-antes.txt`. A partir daqui, a linha de Dora faz parte da saída esperada.
 
 **Commit:** `Ex3: Aberto/Fechado no cadastro de usuarios`. Troque o driver.
+
+## Exercício 4 — Segregação de Interfaces e Inversão de Dependências
+
+**Problema na v0.1:** `Menu` depende da classe concreta `Biblioteca` e enxerga todos os métodos públicos dela, inclusive `cadastrarLivro` e `adicionarUsuario`, que ele nunca usa. A Segregação de Interfaces pede interfaces pequenas, só com o que cada cliente usa. A Inversão de Dependências pede que o `Menu` dependa dessas abstrações, e não da implementação.
+
+**Passos:**
+
+1. Crie `src/ConsultaBiblioteca.java`, uma interface com:
+   - `List<Livro> getLivros();`
+   - `List<Usuario> getUsuarios();`
+   - `double getTotalMultasArrecadadas();`
+   - `boolean existeUsuario(int id);`
+
+   (Inclua `import java.util.List;` no topo.)
+2. Crie `src/OperacoesBiblioteca.java`, uma interface com:
+   - `String emprestar(int idUsuario, int idLivro);`
+   - `String devolver(int idUsuario, int idLivro, int diasAtraso);`
+3. Em `Biblioteca`, altere a declaração para `public class Biblioteca implements ConsultaBiblioteca, OperacoesBiblioteca` e acrescente `@Override` nos seis métodos que vêm das interfaces.
+4. Em `Menu`:
+   - troque o atributo `biblioteca` por dois atributos: `private final ConsultaBiblioteca consulta;` e `private final OperacoesBiblioteca operacoes;`;
+   - troque o construtor por `public Menu(ConsultaBiblioteca consulta, OperacoesBiblioteca operacoes)`;
+   - troque cada `biblioteca.` por `consulta.` (listagens, total de multas, `existeUsuario`) ou `operacoes.` (`emprestar`, `devolver`).
+5. Em `Main.main`, crie o menu com `new Menu(biblioteca, biblioteca).executar();`.
+6. Busque `biblioteca.` em `Menu.java`: não pode haver nenhum resultado. Fora do comentário de cabeçalho, o tipo `Biblioteca` só pode aparecer dentro dos nomes `ConsultaBiblioteca` e `OperacoesBiblioteca`. Atualize o comentário de cabeçalho para dizer que o `Menu` depende das interfaces.
+
+**Verificação:** compile, rode o roteiro e compare. Resultado esperado: nenhuma diferença.
+
+**Commit:** `Ex4: Menu depende de interfaces`.
