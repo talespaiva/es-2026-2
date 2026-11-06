@@ -123,7 +123,7 @@ Se `Compare-Object` não imprimir nada, as saídas são idênticas.
    - troque o construtor por `public Menu(ConsultaBiblioteca consulta, OperacoesBiblioteca operacoes)`;
    - troque cada `biblioteca.` por `consulta.` (listagens, total de multas, `existeUsuario`) ou `operacoes.` (`emprestar`, `devolver`).
 5. Em `Main.main`, crie o menu com `new Menu(biblioteca, biblioteca).executar();`.
-6. Busque `biblioteca.` em `Menu.java`: não pode haver nenhum resultado. Fora do comentário de cabeçalho, o tipo `Biblioteca` só pode aparecer dentro dos nomes `ConsultaBiblioteca` e `OperacoesBiblioteca`. Atualize o comentário de cabeçalho para dizer que o `Menu` depende das interfaces.
+6. Busque `biblioteca.` em `Menu.java`: não pode haver nenhum resultado.
 
 **Verificação:** compile, rode o roteiro e compare. Resultado esperado: nenhuma diferença.
 
