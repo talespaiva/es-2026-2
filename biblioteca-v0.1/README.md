@@ -57,3 +57,23 @@ Se `Compare-Object` não imprimir nada, as saídas são idênticas.
 **Verificação:** compile, rode o roteiro e compare. Resultado esperado: nenhuma diferença.
 
 **Commit:** `Ex1: Demeter em devolver`. Troque o driver.
+
+## Exercício 2 — Responsabilidade Única e composição
+
+**Problema na v0.1:** `Biblioteca` guarda livros, usuários e empréstimos **e** controla o dinheiro arrecadado (`totalMultasArrecadadas`). Ela muda por motivos demais. Comece separando a responsabilidade mais simples: o caixa de multas.
+
+**Passos:**
+
+1. Crie `src/Caixa.java` com:
+   - o atributo `private double total = 0.0;`;
+   - o método `public void registrar(double multa)`, que soma a multa ao total;
+   - o método `public double getTotal()`.
+2. Em `Biblioteca`:
+   - remova o atributo `totalMultasArrecadadas`;
+   - crie o atributo `private final Caixa caixa = new Caixa();`;
+   - em `devolver`, troque `totalMultasArrecadadas += multa;` por `caixa.registrar(multa);`;
+   - em `getTotalMultasArrecadadas()`, retorne `caixa.getTotal()`.
+
+**Verificação:** compile, rode o roteiro e compare. Resultado esperado: nenhuma diferença.
+
+**Commit:** `Ex2: extrai Caixa`. Troque o driver.
