@@ -4,8 +4,8 @@ Aplique a arquitetura Model-View-Controller ao sistema de biblioteca. O ponto de
 
 Entrega: o link do repositório com o código na lista abaixo:
 
-- Integrante(s): X, Y
-  - Link do repositório: 
+- Integrante(s): Francisco e Noemi
+  - Link do repositório: https://github.com/Noemi-Danfa/es-2026-2-main--3- 
 
 - Integrante(s): X, Y
   - Link do repositório: 
