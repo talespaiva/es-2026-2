@@ -105,3 +105,43 @@ Se `Compare-Object` não imprimir nada, as saídas são idênticas. Nesta parte,
 **Verificação:** compile, rode o roteiro e compare. Resultado esperado: nenhuma diferença.
 
 **Commit:** `Ex2: entradas na ConsoleView`. Troque o driver.
+
+## Exercício 3 — Controlador
+
+**Problema:** o que restou em `Menu` é o papel de **controlador**: recebe a opção lida pela visão, pede ao modelo a consulta ou a operação correspondente e entrega o resultado à visão. O nome `Menu` não descreve mais esse papel, e a classe ainda cria a própria visão, em vez de recebê-la de quem monta o sistema.
+
+**Passos:**
+
+1. Renomeie o arquivo preservando o histórico: `git mv src/Menu.java src/BibliotecaController.java`. Renomeie a classe para `BibliotecaController`.
+2. Em `BibliotecaController`:
+   - troque a declaração do atributo por `private final ConsoleView view;`;
+   - troque o construtor por `public BibliotecaController(ConsultaBiblioteca consulta, OperacoesBiblioteca operacoes, ConsoleView view)`, guardando o novo parâmetro no atributo.
+3. Em `Main.main`, troque a linha que cria o `Menu` por:
+
+   ```java
+   ConsoleView view = new ConsoleView();
+   new BibliotecaController(biblioteca, biblioteca, view).executar();
+   ```
+
+4. Compile, rode o roteiro e compare. Resultado esperado: nenhuma diferença.
+5. Crie `fluxo-mvc.md` na raiz do repositório com a tabela abaixo preenchida. Ela descreve o que acontece, em ordem, quando o roteiro escolhe a opção 3 e informa um usuário e um livro válidos. Cada linha deve citar um método que existe no código.
+
+   | Passo | O que acontece | Classe e método | Camada (Model, View ou Controller) |
+   |---|---|---|---|
+   | 1 | A opção digitada é lida | | |
+   | 2 | A opção 3 é encaminhada para o tratamento do empréstimo | | |
+   | 3 | O ID do usuário é lido | | |
+   | 4 | A existência do usuário é verificada | | |
+   | 5 | O ID do livro é lido | | |
+   | 6 | As regras do empréstimo são aplicadas | | |
+   | 7 | O resultado é exibido | | |
+
+**Verificação:** a comparação está vazia e cada linha da tabela cita um método existente.
+
+**Commit:** `Ex3: Menu vira BibliotecaController`.
+
+## Verificação final e entrega
+
+1. Compile e rode o roteiro uma última vez. A comparação com `saida-antes.txt` deve ser vazia.
+2. Confira os critérios abaixo.
+3. Envie o código com `git push` e informe o link do repositório.
