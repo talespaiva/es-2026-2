@@ -7,8 +7,8 @@ Entrega: o link do repositório com o código na lista abaixo:
 - Integrante(s): Francisco e Noemi
   - Link do repositório: https://github.com/Noemi-Danfa/es-2026-2-main--3- 
 
-- Integrante(s): X, Y
-  - Link do repositório: 
+- Integrante(s): Wesley
+  - Link do repositório: https://github.com/srwesleyramos/es-2026-2-library
 
 - Integrante(s): X, Y
   - Link do repositório: 
