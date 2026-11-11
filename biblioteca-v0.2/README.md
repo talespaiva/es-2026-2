@@ -65,3 +65,43 @@ Se `Compare-Object` não imprimir nada, as saídas são idênticas. Nesta parte,
 **Verificação:** compile, rode o roteiro e compare. Resultado esperado: nenhuma diferença.
 
 **Commit:** `Ex1: saidas na ConsoleView`. Troque o driver.
+
+## Exercício 2 — Visão: entradas
+
+**Problema:** `Menu` ainda usa `Scanner` para ler o teclado. Ler a entrada do usuário também é papel da visão.
+
+**Passos:**
+
+1. Mova o atributo `private final Scanner sc = new Scanner(System.in);` de `Menu` para `ConsoleView`, junto com `import java.util.Scanner;`.
+2. Mova o método `lerInteiro(String rotulo)` de `Menu` para `ConsoleView` e torne-o `public`.
+3. Em `ConsoleView`, crie o método que lê a opção do menu. A leitura da linha fica fora do `try`, como no `Menu` original:
+
+   ```java
+   // Devolve null quando a linha nao e um numero inteiro.
+   public Integer lerOpcao() {
+       String linha = sc.nextLine();
+       try {
+           return Integer.parseInt(linha);
+       } catch (Exception e) {
+           return null;
+       }
+   }
+   ```
+
+4. Em `Menu.executar`, substitua o trecho entre `view.mostrarOpcoes();` e o primeiro `if (opcao == 1)` por:
+
+   ```java
+   Integer lida = view.lerOpcao();
+   if (lida == null) {
+       view.mostrarMensagem("Opcao invalida.");
+       continue;
+   }
+   opcao = lida;
+   ```
+
+5. Em `Menu`, troque cada chamada `lerInteiro(` por `view.lerInteiro(` e remova `import java.util.Scanner;`.
+6. Busque `System.out` e `Scanner` em `Menu.java`. Resultado esperado: nenhuma ocorrência.
+
+**Verificação:** compile, rode o roteiro e compare. Resultado esperado: nenhuma diferença.
+
+**Commit:** `Ex2: entradas na ConsoleView`. Troque o driver.
