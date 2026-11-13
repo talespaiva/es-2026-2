@@ -243,3 +243,71 @@ Continue no mesmo repositório da parte 1. Nesta parte, as três camadas do MVC 
 - Antes do commit, `git status -- src` mostra apenas `src/Main.java` (alterado) e `src/view/ConsoleViewCompacta.java` (novo): a segunda visão não exigiu mudanças no modelo nem no controlador.
 
 **Commit:** `Ex5b: visao compacta` (inclua `saida-compacta.txt`). Troque o driver.
+
+## Exercício 6 — Modelo verificado sem visão
+
+**Problema:** outra vantagem do MVC é a testabilidade: objetos que não são visuais podem ser verificados sem tela, sem teclado e sem roteiro de entrada. Comprove isso com um programa que usa apenas o pacote `model`.
+
+**Passos:**
+
+1. Crie a pasta `test/` na raiz do repositório e, nela, `VerificacaoModelo.java`:
+
+   ```java
+   import model.Aluno;
+   import model.Biblioteca;
+   import model.Livro;
+
+   public class VerificacaoModelo {
+       private static int falhas = 0;
+
+       public static void main(String[] args) {
+           Biblioteca biblioteca = new Biblioteca();
+           Livro livro = biblioteca.cadastrarLivro("Livro de teste", "Autora de teste");
+           Aluno aluno = new Aluno("Aluno de teste");
+           biblioteca.adicionarUsuario(aluno);
+
+           verificar("emprestimo de livro disponivel", "Emprestimo realizado.",
+                   biblioteca.emprestar(aluno.getId(), livro.getId()));
+
+           System.out.println(falhas == 0 ? "Modelo verificado: OK" : "Falhas: " + falhas);
+       }
+
+       private static void verificar(String caso, String esperado, String obtido) {
+           if (esperado.equals(obtido)) {
+               System.out.println("OK - " + caso);
+           } else {
+               falhas++;
+               System.out.println("FALHOU - " + caso + ": esperado [" + esperado + "], obtido [" + obtido + "]");
+           }
+       }
+   }
+   ```
+
+   Os IDs são obtidos dos objetos criados (`aluno.getId()`, `livro.getId()`), sem presumir que valem 1.
+2. Acrescente, antes da linha que imprime o resultado, três chamadas a `verificar`:
+   - emprestar de novo o mesmo livro ao mesmo aluno: esperado `Livro indisponivel.`;
+   - devolver o livro com 2 dias de atraso: esperado `Devolucao realizada. Multa: R$ 2.0`;
+   - o total de multas: esperado `2.0`, obtido `String.valueOf(biblioteca.getTotalMultasArrecadadas())`.
+3. Compile `src` e `test` juntos e execute a verificação:
+
+   ```powershell
+   $arquivosJava = @((Get-ChildItem src,test -Recurse -Filter *.java).FullName)
+   javac -encoding UTF-8 -d out $arquivosJava
+   java -cp out VerificacaoModelo
+   ```
+
+4. Para conferir que a verificação detecta erros, altere temporariamente o valor esperado da devolução para `R$ 3.0`, execute e confirme a linha `FALHOU`. Desfaça a alteração.
+
+**Verificação:** a saída tem quatro linhas `OK - ...` seguidas de `Modelo verificado: OK`. `VerificacaoModelo` não importa nada de `view` nem de `controller`.
+
+**Commit:** `Ex6: verificacao do modelo sem visao`.
+
+## Exercício 7 — Diagrama de classes com pacotes 
+
+1. Desenhe os pacotes `model`, `view` e `controller` com as classes que participam de dependências entre pacotes: `ConsultaBiblioteca`, `OperacoesBiblioteca`, `Biblioteca`, `Livro`, `Usuario`, `BibliotecaView`, `ConsoleView`, `ConsoleViewCompacta` e `BibliotecaController`. 
+
+2. Desenhe `Main` fora dos pacotes. Omita atributos, métodos e as subclasses de `Usuario`. Represente implementação de interface, herança e dependências. 
+   
+3. Confira dois pontos: cada seta que cruza a fronteira de um pacote corresponde a um `import` real, e nenhuma seta sai do pacote `model`.
+
+4. Salve o diagrama como `diagrama-mvc.png` na raiz do repositório.
