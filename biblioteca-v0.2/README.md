@@ -10,9 +10,9 @@ Entrega: o link do repositório com o código na lista abaixo:
 - Integrante(s): Wesley
   - Link do repositório: https://github.com/srwesleyramos/es-2026-2-library
 
-- Integrante(s): X, Y
-  - Link do repositório: 
-
+- Integrante(s): Janaina, João Gabriel
+  - Link do repositório: https://github.com/janasoliv/es-git-2026-2-JanainaOliveira
+  
 # 11/11/2026
 
 ## Exercício 0 — Preparação e caracterização
