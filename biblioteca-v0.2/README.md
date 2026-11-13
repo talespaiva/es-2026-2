@@ -145,3 +145,59 @@ Se `Compare-Object` não imprimir nada, as saídas são idênticas. Nesta parte,
 1. Compile e rode o roteiro uma última vez. A comparação com `saida-antes.txt` deve ser vazia.
 2. Confira os critérios abaixo.
 3. Envie o código com `git push` e informe o link do repositório.
+
+# Atividade prática — MVC, parte 2
+
+Continue no mesmo repositório da parte 1. Nesta parte, as três camadas do MVC passam a ser **pacotes** (`model`, `view` e `controller`), e as dependências entre eles passam a ser verificáveis. Em seguida, o mesmo modelo é exibido por duas visões diferentes e verificado sem nenhuma visão.
+
+## Exercício 0 — Retomada
+
+1. Atualize o repositório com `git pull`.
+2. Compile, rode o roteiro e compare com `saida-antes.txt`, como na parte 1. Resultado esperado: nenhuma diferença.
+3. Confira se o último commit é `Ex3: Menu vira BibliotecaController` (`git log --oneline -1`).
+
+## Exercício 4 — Pacotes por camada e dependências
+
+**Problema:** as camadas existem apenas na cabeça de quem leu o código: todas as classes estão na mesma pasta e no mesmo pacote. Uma arquitetura trabalha com unidades maiores que classes, como pacotes, e com as relações permitidas entre elas. No MVC, a visão conhece o modelo para exibi-lo, o controlador conhece o modelo e a visão, e o modelo não conhece nenhum dos dois.
+
+**Passos:**
+
+1. Crie as pastas e mova os arquivos, preservando o histórico:
+
+   ```powershell
+   New-Item -ItemType Directory src/model, src/view, src/controller
+   foreach ($classe in "Aluno", "Biblioteca", "Caixa", "Comunidade", "ConsultaBiblioteca", "Emprestimo", "Livro", "OperacoesBiblioteca", "Professor", "Servidor", "Usuario") {
+       git mv "src/$classe.java" src/model/
+   }
+   git mv src/ConsoleView.java src/view/
+   git mv src/BibliotecaController.java src/controller/
+   ```
+
+   `Main.java` permanece em `src/`, fora das camadas, porque é o ponto de montagem do sistema.
+2. Na primeira linha de cada arquivo, declare o pacote correspondente à pasta: `package model;`, `package view;` ou `package controller;`. A declaração vem antes dos `import`.
+3. Acrescente os `import` necessários:
+   - em `ConsoleView`: `import model.Livro;` e `import model.Usuario;`;
+   - em `BibliotecaController`: `import model.ConsultaBiblioteca;`, `import model.OperacoesBiblioteca;` e `import view.ConsoleView;`;
+   - em `Main`: `import controller.BibliotecaController;`, `import view.ConsoleView;` e um `import model.X;` para cada classe do modelo usada (`Biblioteca`, `Aluno`, `Professor`, `Comunidade` e `Servidor`).
+4. Apague a pasta `out/` antiga e compile com a busca recursiva, que passa a ser o comando de compilação daqui em diante:
+
+   ```powershell
+   Remove-Item -Recurse -Force out
+   $arquivosJava = @((Get-ChildItem src -Recurse -Filter *.java).FullName)
+   javac -encoding UTF-8 -d out $arquivosJava
+   Get-Content entrada.txt | java -cp out Main > saida-depois.txt
+   Compare-Object (Get-Content saida-antes.txt) (Get-Content saida-depois.txt)
+   ```
+
+   Se o compilador acusar que um método ou classe não é visível fora do pacote, acrescente `public` ao elemento indicado.
+5. Verifique as dependências entre camadas. Cada comando abaixo deve terminar sem imprimir nada:
+
+   ```powershell
+   Select-String -Path src/model/*.java -Pattern "import view", "import controller", "System\.out", "Scanner"
+   Select-String -Path src/controller/*.java -Pattern "System\.out", "Scanner"
+   Select-String -Path src/view/*.java -Pattern "import controller"
+   ```
+
+**Verificação:** a comparação está vazia e os três comandos de dependência não imprimem nada.
+
+**Commit:** `Ex4: pacotes model, view e controller`. Troque o driver.
