@@ -201,3 +201,45 @@ Continue no mesmo repositório da parte 1. Nesta parte, as três camadas do MVC 
 **Verificação:** a comparação está vazia e os três comandos de dependência não imprimem nada.
 
 **Commit:** `Ex4: pacotes model, view e controller`. Troque o driver.
+
+## Exercício 5 — Duas visões para o mesmo modelo
+
+**Problema:** uma vantagem do MVC é permitir que o mesmo modelo seja exibido por visões diferentes. Hoje, porém, `BibliotecaController` depende da classe concreta `ConsoleView`: trocar a visão exige alterar o controlador. A solução é o controlador depender de uma interface de visão, como `Menu` já dependia de interfaces do modelo desde a v0.2.
+
+**Passos:**
+
+1. Crie `src/view/BibliotecaView.java`, uma interface do pacote `view` com as assinaturas dos sete métodos públicos de `ConsoleView`: `mostrarOpcoes`, `lerOpcao`, `lerInteiro`, `mostrarMensagem`, `mostrarLivros`, `mostrarUsuarios` e `mostrarTotalMultas`. Inclua os `import` de `java.util.List`, `model.Livro` e `model.Usuario`.
+2. Altere a declaração para `public class ConsoleView implements BibliotecaView` e acrescente `@Override` nos sete métodos.
+3. Em `BibliotecaController`, troque o tipo do atributo e do parâmetro do construtor para `BibliotecaView`, e o `import view.ConsoleView;` por `import view.BibliotecaView;`.
+4. Em `Main`, declare a variável como `BibliotecaView view = new ConsoleView();` e acrescente `import view.BibliotecaView;`.
+5. Compile, rode o roteiro e compare. Resultado esperado: nenhuma diferença. Busque `ConsoleView` em `BibliotecaController.java`: nenhuma ocorrência. Faça o commit `Ex5a: controlador depende de BibliotecaView`.
+6. Crie `src/view/ConsoleViewCompacta.java`, com `public class ConsoleViewCompacta extends ConsoleView`. Sobrescreva apenas `mostrarLivros` e `mostrarUsuarios`, imprimindo uma linha por item nos formatos:
+   - livro: `1 | Engenharia de Software Moderna | disponivel` (ID, título e situação, sem o autor);
+   - usuário: `1 | Ana | aluno` (ID, nome e tipo).
+7. Em `Main.main`, escolha a visão pelo argumento da linha de comando:
+
+   ```java
+   BibliotecaView view;
+   if (args.length > 0 && args[0].equals("compacta")) {
+       view = new ConsoleViewCompacta();
+   } else {
+       view = new ConsoleView();
+   }
+   ```
+
+8. Compile e rode o roteiro nas duas visões:
+
+   ```powershell
+   Get-Content entrada.txt | java -cp out Main > saida-depois.txt
+   Compare-Object (Get-Content saida-antes.txt) (Get-Content saida-depois.txt)
+   Get-Content entrada.txt | java -cp out Main compacta > saida-compacta.txt
+   Compare-Object (Get-Content saida-antes.txt) (Get-Content saida-compacta.txt)
+   ```
+
+**Verificação:**
+
+- A primeira comparação está vazia.
+- A segunda comparação mostra apenas linhas de listagem: 12 linhas de `saida-antes.txt` (`<=`) e 12 de `saida-compacta.txt` (`=>`), correspondentes às três listagens do roteiro. Mensagens de empréstimo, devolução e multas não aparecem na comparação.
+- Antes do commit, `git status -- src` mostra apenas `src/Main.java` (alterado) e `src/view/ConsoleViewCompacta.java` (novo): a segunda visão não exigiu mudanças no modelo nem no controlador.
+
+**Commit:** `Ex5b: visao compacta` (inclua `saida-compacta.txt`). Troque o driver.
